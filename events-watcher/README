@@ -1,0 +1,42 @@
+<p align="center">
+   <img src="img/logo_transparent_bg_1000px.png" alt="Thadai Logo" height="300" />
+</p>
+
+Thadai Events Watcher
+====================
+
+This utility package provides scripts to watch and fetch events emitted by the Thadai Smart Contract (Ethereum).
+
+## Installation
+
+Install dependencies:
+
+	npm install
+
+## Usage
+
+### 1. thadai-hindsight.js
+Fetches and prints all `AccessPurchased` and `UserWithdrawn` events from the Thadai contract in a given block range.
+
+**Command:**
+
+	node thadai-hindsight.js <RPC_URL> <THADAI_CONTRACT_ADDRESS> [startBlock] [endBlock]
+
+**Example:**
+
+	node thadai-hindsight.js https://mainnet.infura.io/v3/your-key 0xYourContractAddress 0 9999999
+
+    node thadai-hindsight.js https://localhost:8545 0xYourContractAddress 0 9999999
+
+### 2. thadai-overlook.js
+Watches the Thadai contract for new events in real time and prints them as they occur.
+
+**Command:**
+
+	node thadai-overlook.js <RPC_URL> <THADAI_CONTRACT_ADDRESS>
+
+**Example:**
+
+	node thadai-overlook.js https://mainnet.infura.io/v3/your-key 0xYourContractAddress
+
+    node thadai-overlook.js https://localhost:8545 0xYourContractAddress 0 9999999

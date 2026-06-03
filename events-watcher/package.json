@@ -1,0 +1,15 @@
+{
+  "name": "thadai-event-watcher",
+  "version": "1.0.0",
+  "description": "A mini utility package mostly to watch/observe events emitted by the Thadai Smart Contract (ETH)",
+  "type": "module",
+  "scripts": {
+    "overlook": "node thadai-overlook.js",
+    "hindsight": "node thadai-hindsight.js"
+  },
+  "author": "Vimal Venugopal",
+  "license": "MIT",
+  "dependencies": {
+    "ethers": "^6.16.0"
+  }
+}
