@@ -1,19 +1,26 @@
-# TODO: Re-enable CI workflow after fixing the Playwright test issues. 
+# TODO: Re-enable after fixing Playwright test issues.
 #       Need to deploy the smart contract to a testnet and update the test configuration accordingly.
-#       For now, we will run tests locally and ensure they pass before merging any PRs.
-# name: CI
-
+#       For now, run tests locally before merging any PRs.
+# name: chrome-extension CI
+#
 # on:
 #   push:
 #     branches: [main]
+#     paths:
+#       - 'chrome-extension/**'
 #   pull_request:
 #     branches: [main]
-
+#     paths:
+#       - 'chrome-extension/**'
+#
 # jobs:
 #   build-and-test:
 #     runs-on: ubuntu-latest
+#     defaults:
+#       run:
+#         working-directory: chrome-extension
 #     steps:
-#       - uses: actions/checkout@v3
+#       - uses: actions/checkout@v4
 #       - uses: actions/setup-node@v3
 #         with:
 #           node-version: '22'

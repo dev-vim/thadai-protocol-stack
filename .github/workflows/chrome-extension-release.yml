@@ -1,17 +1,20 @@
-# TODO: This workflow is currently disabled. We will enable it once we have a stable release process in place.
-# name: Release
-
+# TODO: This workflow is currently disabled. Enable once a stable release process is in place.
+# name: chrome-extension Release
+#
 # on:
 #   workflow_dispatch:
 #   push:
 #     tags:
-#       - 'v*'
-
+#       - 'chrome-extension/v*'
+#
 # jobs:
 #   release:
 #     runs-on: ubuntu-latest
+#     defaults:
+#       run:
+#         working-directory: chrome-extension
 #     steps:
-#       - uses: actions/checkout@v3
+#       - uses: actions/checkout@v4
 #       - uses: actions/setup-node@v3
 #         with:
 #           node-version: '22'
@@ -22,6 +25,6 @@
 #       - name: Create GitHub Release
 #         uses: softprops/action-gh-release@v1
 #         with:
-#           files: thadai-chrome-extension.zip
+#           files: chrome-extension/thadai-chrome-extension.zip
 #         env:
 #           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

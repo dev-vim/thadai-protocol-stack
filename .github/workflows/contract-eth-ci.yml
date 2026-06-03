@@ -1,8 +1,12 @@
-name: CI
+name: contract-eth CI
 
 on:
   push:
+    paths:
+      - 'contract-eth/**'
   pull_request:
+    paths:
+      - 'contract-eth/**'
   workflow_dispatch:
 
 env:
@@ -21,20 +25,19 @@ jobs:
         uses: foundry-rs/foundry-toolchain@v1
 
       - name: Show Forge version
-        run: |
-          forge --version
+        run: forge --version
 
       - name: Run Forge fmt
-        run: |
-          forge fmt --check
+        working-directory: contract-eth
+        run: forge fmt --check
         id: fmt
 
       - name: Run Forge build
-        run: |
-          forge build --sizes
+        working-directory: contract-eth
+        run: forge build --sizes
         id: build
 
       - name: Run Forge tests
-        run: |
-          forge test -vvv
+        working-directory: contract-eth
+        run: forge test -vvv
         id: test
