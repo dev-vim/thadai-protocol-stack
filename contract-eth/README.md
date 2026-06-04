@@ -6,7 +6,7 @@
 
 The **Thadai Smart Contract** (`ThadaiCore`) is the decentralized access control engine powering the Thadai productivity ecosystem. It enables blockchain-based, time-limited access to restricted web resources, creating a financial incentive for users to stay focused and avoid distractions.
 
-Users stake ETH as skin-in-the-game for time management — purchasing access to blocked websites costs real money, but funds are fully refundable (subject to a withdrawal cooldown). This makes ThadaiCore a **commitment device**, not a revenue-extracting protocol.
+Users stake ETH as skin-in-the-game for time management - purchasing access to blocked websites costs real money, but funds are fully refundable (subject to a withdrawal cooldown). This makes ThadaiCore a **commitment device**, not a revenue-extracting protocol.
 
 ## Architecture
 
@@ -39,13 +39,13 @@ flowchart TD
 - **Time-Based Access Control**: Users purchase access time to blocked websites by sending ETH. Access is granted for the purchased duration only.
 - **On-Chain Payments**: All access purchases and withdrawals are handled on-chain, ensuring transparency and decentralization.
 - **Immutable & Ownerless**: The contract has no admin, no pause key, and no upgrade path. All configuration is fixed at deploy time. See [SECURITY.md](./SECURITY.md) for the full trust model.
-- **Full Refundability**: Users can withdraw their entire deposited balance after a cooldown period — this is intentional by design.
+- **Full Refundability**: Users can withdraw their entire deposited balance after a cooldown period - this is intentional by design.
 - **Dynamic Inflation**: Rapid repeat purchases within a configurable time window incur a price increase, discouraging impulsive access buying.
 - **Event Emission**: Emits `AccessPurchased` and `UserWithdrawn` events for off-chain monitoring and indexing.
 
 ## Contract Interface
 
-External contracts can integrate via [`IThadaiCore`](./src/IThadaiCore.sol) — a lightweight interface that exposes all public functions, errors, and events without importing the implementation or its dependencies (e.g. OpenZeppelin's ReentrancyGuard).
+External contracts can integrate via [`IThadaiCore`](./src/IThadaiCore.sol) - a lightweight interface that exposes all public functions, errors, and events without importing the implementation or its dependencies (e.g. OpenZeppelin's ReentrancyGuard).
 
 ### Core Functions
 
@@ -98,7 +98,7 @@ Prices are denominated in USD (8-decimal scale, matching Chainlink) and converte
 | Inflation window | 1 hour | Discourages impulsive re-purchases |
 | Inflation percent | 10% | Price increase for rapid top-ups |
 
-> **Note:** All parameters are immutable — set at deploy time and cannot be changed. The Chainlink oracle ensures ETH amounts automatically adjust for price volatility.
+> **Note:** All parameters are immutable - set at deploy time and cannot be changed. The Chainlink oracle ensures ETH amounts automatically adjust for price volatility.
 
 ## Live Deployment (Sepolia)
 

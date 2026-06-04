@@ -116,7 +116,7 @@ test.describe.serial('e2e behavior', () => {
       await page.click('#popup-user-deposit-intent-button')
       await page.waitForEvent('close')
 
-      // Verify access is active — blocker should NOT appear
+      // Verify access is active - blocker should NOT appear
       const accessPage = await page.context().newPage()
       await accessPage.goto('https://reddit.com')
       await accessPage.waitForSelector('#thadai-viewport-blocker', {
@@ -129,7 +129,7 @@ test.describe.serial('e2e behavior', () => {
       // Fast-forward Anvil past the access window (1 day)
       await anvilIncreaseTime(86400)
 
-      // Navigate again — blocker should reappear since access has expired
+      // Navigate again - blocker should reappear since access has expired
       const expiredPage = await page.context().newPage()
       await expiredPage.goto('https://reddit.com')
       await expiredPage.waitForSelector('#thadai-viewport-blocker', { timeout: 10000 })
@@ -184,7 +184,7 @@ test.describe.serial('e2e behavior', () => {
       await popup2.click('#popup-user-deposit-intent-button')
       await popup2.waitForEvent('close')
 
-      // --- Step 5: Try withdraw immediately — should be blocked by cooldown ---
+      // --- Step 5: Try withdraw immediately - should be blocked by cooldown ---
       const popup3 = await page.context().newPage()
       await popup3.goto(`chrome-extension://${extensionId}/src/popup/popup.html`)
       await setThadaiConfig(popup3)
@@ -197,7 +197,7 @@ test.describe.serial('e2e behavior', () => {
       // --- Step 6: Time-travel past 1-day cooldown ---
       await anvilIncreaseTime(86401)
 
-      // --- Step 7: Reload popup — withdraw button should now be visible ---
+      // --- Step 7: Reload popup - withdraw button should now be visible ---
       const popup4 = await page.context().newPage()
       await popup4.goto(`chrome-extension://${extensionId}/src/popup/popup.html`)
       await setThadaiConfig(popup4)

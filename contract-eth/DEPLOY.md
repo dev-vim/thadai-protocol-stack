@@ -60,12 +60,12 @@ forge script script/DeployThadaiCore.s.sol:DeployThadaiCore \
 
 The contract will be deployed with these constructor parameters (defined in `DeployThadaiCore.s.sol`):
 
-- **Base Access Price USD** — Price per second of access (8-decimal scale)
-- **Minimum Payment USD** — Minimum payment required (8-decimal scale)
-- **Price Feed Address** — Chainlink ETH/USD oracle
-- **Withdrawal Cooldown** — Days between withdrawals
-- **Inflation Window** — Hours within which inflation applies
-- **Inflation Percent** — Price increase for rapid re-purchases
+- **Base Access Price USD** - Price per second of access (8-decimal scale)
+- **Minimum Payment USD** - Minimum payment required (8-decimal scale)
+- **Price Feed Address** - Chainlink ETH/USD oracle
+- **Withdrawal Cooldown** - Days between withdrawals
+- **Inflation Window** - Hours within which inflation applies
+- **Inflation Percent** - Price increase for rapid re-purchases
 
 ## Step 3: Verify Deployment
 

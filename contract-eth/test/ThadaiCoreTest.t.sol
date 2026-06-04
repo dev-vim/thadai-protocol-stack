@@ -917,7 +917,7 @@ contract ThadaiCoreTest is Test {
 
     function test_PurchaseAccess_PaymentJustAboveMinimum() public {
         uint256 minPayment = _minimumPaymentWei();
-        // Payment that's minimumPayment + 1 wei — ensure no rounding issues
+        // Payment that's minimumPayment + 1 wei - ensure no rounding issues
         uint256 payment = minPayment + 1;
         vm.deal(user1, payment);
         vm.prank(user1);
@@ -971,7 +971,7 @@ contract ThadaiCoreTest is Test {
         thadaiCore.purchaseAccess{value: minPayment}();
         (,,,, uint64 secondsAtOriginalPrice,,,,) = thadaiCore.getUserAccessInfo(user1);
 
-        // ETH price doubles — access per wei should halve (fewer seconds per same wei)
+        // ETH price doubles - access per wei should halve (fewer seconds per same wei)
         mockPriceFeed.updateAnswer(MOCK_ETH_PRICE * 2);
 
         // New minimum payment is now half the wei (since ETH is worth more)

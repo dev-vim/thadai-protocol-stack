@@ -2,9 +2,9 @@
  * Chrome runtime message type constants for inter-layer communication.
  *
  * Naming prefix convention:
- *   CS_  — sent by the Content Script
- *   BGW_ — sent by the Background Worker
- *   PU_  — sent by the Popup
+ *   CS_  - sent by the Content Script
+ *   BGW_ - sent by the Background Worker
+ *   PU_  - sent by the Popup
  */
 
 /**

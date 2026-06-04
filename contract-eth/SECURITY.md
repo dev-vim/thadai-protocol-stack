@@ -8,8 +8,8 @@ ThadaiCore is an **intentionally ownerless and immutable** smart contract. There
 
 - **No privileged roles.** No address has special permissions after deployment. There is no `owner`, no `admin`, no `pause` key.
 - **Immutable configuration.** Base access price, minimum payment, cooldown period, inflation window, and inflation percent are all set via `immutable` constructor parameters and cannot change.
-- **Users control their own funds.** Each user's deposited ETH is tracked individually. Only the depositor can withdraw their own balance — the contract has no mechanism for any party to move another user's funds.
-- **Full refundability by design.** Users can withdraw their entire deposited balance (subject to cooldown). This is intentional — the contract serves as a commitment device for time management, not a revenue-extracting protocol.
+- **Users control their own funds.** Each user's deposited ETH is tracked individually. Only the depositor can withdraw their own balance - the contract has no mechanism for any party to move another user's funds.
+- **Full refundability by design.** Users can withdraw their entire deposited balance (subject to cooldown). This is intentional - the contract serves as a commitment device for time management, not a revenue-extracting protocol.
 
 ## Known Risks and Mitigations
 
