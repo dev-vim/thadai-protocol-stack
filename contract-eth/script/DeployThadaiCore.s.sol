@@ -26,21 +26,21 @@ contract DeployThadaiCore is Script {
     uint16 public constant INFLATION_PERCENT_PER_WINDOW = 10;
 
     function deployThadaiCore(
-        uint256 base_access_price_usd,
-        uint256 minimum_payment_usd,
-        address price_feed,
-        uint16 withdraw_cooldown_period_in_days,
-        uint16 inflation_window_in_hours,
-        uint16 inflation_percent_per_window
+        uint256 baseAccessPriceUsd,
+        uint256 minimumPaymentUsd,
+        address priceFeed,
+        uint16 withdrawCooldownPeriodInDays,
+        uint16 inflationWindowInHours,
+        uint16 inflationPercentPerWindow
     ) public returns (ThadaiCore) {
         vm.startBroadcast();
         ThadaiCore thadaiCore = new ThadaiCore(
-            base_access_price_usd,
-            minimum_payment_usd,
-            price_feed,
-            withdraw_cooldown_period_in_days,
-            inflation_window_in_hours,
-            inflation_percent_per_window
+            baseAccessPriceUsd,
+            minimumPaymentUsd,
+            priceFeed,
+            withdrawCooldownPeriodInDays,
+            inflationWindowInHours,
+            inflationPercentPerWindow
         );
         vm.stopBroadcast();
         return thadaiCore;

@@ -28,10 +28,14 @@ contract ThadaiCoreTest is Test {
 
     // Derived wei values (computed from USD prices and mock ETH price)
     function _baseAccessPriceWei() internal pure returns (uint256) {
+        // casting to 'uint256' is safe because MOCK_ETH_PRICE is a known positive constant
+        // forge-lint: disable-next-line(unsafe-typecast)
         return (BASE_ACCESS_PRICE_USD * 1e18) / uint256(MOCK_ETH_PRICE);
     }
 
     function _minimumPaymentWei() internal pure returns (uint256) {
+        // casting to 'uint256' is safe because MOCK_ETH_PRICE is a known positive constant
+        // forge-lint: disable-next-line(unsafe-typecast)
         return (MINIMUM_PAYMENT_USD * 1e18) / uint256(MOCK_ETH_PRICE);
     }
 
@@ -44,19 +48,19 @@ contract ThadaiCoreTest is Test {
     // ============ Constructor Tests ============
 
     function test_Constructor_SetsBaseAccessPriceUSD() public view {
-        assertEq(thadaiCore.baseAccessPriceUSD(), BASE_ACCESS_PRICE_USD);
+        assertEq(thadaiCore.BASE_ACCESS_PRICE_USD(), BASE_ACCESS_PRICE_USD);
     }
 
     function test_Constructor_SetsMinimumPaymentUSD() public view {
-        assertEq(thadaiCore.minimumPaymentUSD(), MINIMUM_PAYMENT_USD);
+        assertEq(thadaiCore.MINIMUM_PAYMENT_USD(), MINIMUM_PAYMENT_USD);
     }
 
     function test_Constructor_SetsPriceFeed() public view {
-        assertEq(address(thadaiCore.priceFeed()), address(mockPriceFeed));
+        assertEq(address(thadaiCore.PRICE_FEED()), address(mockPriceFeed));
     }
 
     function test_Constructor_SetsWithdrawCooldownPeriod() public view {
-        assertEq(thadaiCore.withdrawCooldownPeriod(), WITHDRAW_COOLDOWN_PERIOD);
+        assertEq(thadaiCore.WITHDRAW_COOLDOWN_PERIOD(), WITHDRAW_COOLDOWN_PERIOD);
     }
 
     // ============ Purchase Access Tests ============
@@ -353,7 +357,7 @@ contract ThadaiCoreTest is Test {
         thadaiCore.purchaseAccess{value: minPayment}();
 
         // Move past cooldown
-        vm.warp(block.timestamp + thadaiCore.withdrawCooldownPeriod());
+        vm.warp(block.timestamp + thadaiCore.WITHDRAW_COOLDOWN_PERIOD());
 
         uint256 balanceBefore = user1.balance;
         vm.prank(user1);
@@ -417,7 +421,7 @@ contract ThadaiCoreTest is Test {
         vm.prank(user1);
         thadaiCore.withdrawFunds();
 
-        vm.warp(block.timestamp + thadaiCore.withdrawCooldownPeriod());
+        vm.warp(block.timestamp + thadaiCore.WITHDRAW_COOLDOWN_PERIOD());
 
         vm.prank(user1);
         thadaiCore.purchaseAccess{value: minPayment * 2}();
@@ -498,7 +502,7 @@ contract ThadaiCoreTest is Test {
 
         assertFalse(canWithdraw);
         assertGt(cooldownRemaining, 0);
-        assertLe(cooldownRemaining, thadaiCore.withdrawCooldownPeriod());
+        assertLe(cooldownRemaining, thadaiCore.WITHDRAW_COOLDOWN_PERIOD());
     }
 
     function test_GetUserAccessInfo_UserAfterCooldown() public {
@@ -510,7 +514,7 @@ contract ThadaiCoreTest is Test {
         vm.prank(user1);
         thadaiCore.withdrawFunds();
 
-        vm.warp(block.timestamp + thadaiCore.withdrawCooldownPeriod());
+        vm.warp(block.timestamp + thadaiCore.WITHDRAW_COOLDOWN_PERIOD());
 
         vm.prank(user1);
         thadaiCore.purchaseAccess{value: minPayment}();
@@ -587,8 +591,8 @@ contract ThadaiCoreTest is Test {
         (
             uint256 basePriceWei,
             uint256 minPaymentWei,
-            uint256 basePriceUSD,
-            uint256 minPaymentUSD,
+            uint256 basePriceUsd,
+            uint256 minPaymentUsd,
             uint256 cooldownDays,
             uint256 inflationWindowHours,
             uint256 inflationPercent
@@ -596,8 +600,8 @@ contract ThadaiCoreTest is Test {
 
         assertEq(basePriceWei, basePrice);
         assertEq(minPaymentWei, minPayment);
-        assertEq(basePriceUSD, BASE_ACCESS_PRICE_USD);
-        assertEq(minPaymentUSD, MINIMUM_PAYMENT_USD);
+        assertEq(basePriceUsd, BASE_ACCESS_PRICE_USD);
+        assertEq(minPaymentUsd, MINIMUM_PAYMENT_USD);
         assertEq(cooldownDays * WITHDRAW_COOLDOWN_PERIOD, WITHDRAW_COOLDOWN_PERIOD);
         assertEq(inflationWindowHours * INFLATION_WINDOW, INFLATION_WINDOW);
         assertEq(inflationPercent, INFLATION_PERCENT_PER_WINDOW);
@@ -606,17 +610,17 @@ contract ThadaiCoreTest is Test {
     function test_GetAccessPricingInfo_ValuesAreConsistentWithState() public view {
         (
             uint256 basePriceWei,,
-            uint256 basePriceUSD,,
+            uint256 basePriceUsd,,
             uint256 cooldownDays,
             uint256 inflationWindowHours,
             uint256 inflationPercent
         ) = thadaiCore.getAccessPricingInfo();
 
-        assertEq(basePriceUSD, thadaiCore.baseAccessPriceUSD());
+        assertEq(basePriceUsd, thadaiCore.BASE_ACCESS_PRICE_USD());
         assertGt(basePriceWei, 0);
-        assertEq(cooldownDays * WITHDRAW_COOLDOWN_PERIOD, thadaiCore.withdrawCooldownPeriod());
-        assertEq(inflationWindowHours * INFLATION_WINDOW, thadaiCore.inflationWindowPeriod());
-        assertEq(inflationPercent, thadaiCore.inflationPercent());
+        assertEq(cooldownDays * WITHDRAW_COOLDOWN_PERIOD, thadaiCore.WITHDRAW_COOLDOWN_PERIOD());
+        assertEq(inflationWindowHours * INFLATION_WINDOW, thadaiCore.INFLATION_WINDOW_PERIOD());
+        assertEq(inflationPercent, thadaiCore.INFLATION_PERCENT());
     }
 
     // ============ Get Contract Balance Tests ============
@@ -684,7 +688,7 @@ contract ThadaiCoreTest is Test {
         thadaiCore.withdrawFunds();
 
         // Wait for cooldown
-        vm.warp(block.timestamp + thadaiCore.withdrawCooldownPeriod());
+        vm.warp(block.timestamp + thadaiCore.WITHDRAW_COOLDOWN_PERIOD());
 
         // Purchase 3
         vm.prank(user1);
@@ -725,7 +729,7 @@ contract ThadaiCoreTest is Test {
 
         // Check cooldown immediately after withdrawal
         (,,,,,,, uint256 cooldownRemaining,) = thadaiCore.getUserAccessInfo(user1);
-        uint256 expectedCooldown = thadaiCore.withdrawCooldownPeriod();
+        uint256 expectedCooldown = thadaiCore.WITHDRAW_COOLDOWN_PERIOD();
         assertGt(cooldownRemaining, 0);
         assertLe(cooldownRemaining, expectedCooldown);
 
@@ -975,6 +979,8 @@ contract ThadaiCoreTest is Test {
         mockPriceFeed.updateAnswer(MOCK_ETH_PRICE * 2);
 
         // New minimum payment is now half the wei (since ETH is worth more)
+        // casting to 'uint256' is safe because MOCK_ETH_PRICE is a known positive constant
+        // forge-lint: disable-next-line(unsafe-typecast)
         uint256 newMinPayment = (MINIMUM_PAYMENT_USD * 1e18) / uint256(MOCK_ETH_PRICE * 2);
         vm.deal(user2, newMinPayment);
         vm.prank(user2);
@@ -991,6 +997,8 @@ contract ThadaiCoreTest is Test {
         uint256 basePrice = _baseAccessPriceWei();
         // With mock at $2200, check that derived price is correct
         // baseAccessPriceUSD * 1e18 / ethPriceUSD
+        // casting to 'uint256' is safe because MOCK_ETH_PRICE is a known positive constant
+        // forge-lint: disable-next-line(unsafe-typecast)
         uint256 expectedWeiPrice = (BASE_ACCESS_PRICE_USD * 1e18) / uint256(MOCK_ETH_PRICE);
         assertEq(basePrice, expectedWeiPrice);
     }

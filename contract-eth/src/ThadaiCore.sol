@@ -31,20 +31,20 @@ contract ThadaiCore is IThadaiCore, ReentrancyGuard {
 
     // Contract configuration
     /// @notice Price for 1 second of access in USD (8-decimal scale, matching Chainlink)
-    uint256 public immutable baseAccessPriceUSD;
+    uint256 public immutable BASE_ACCESS_PRICE_USD;
 
     /// @notice Minimum payment required in USD (8-decimal scale, matching Chainlink)
-    uint256 public immutable minimumPaymentUSD;
+    uint256 public immutable MINIMUM_PAYMENT_USD;
 
     /// @notice Chainlink ETH/USD price feed
-    AggregatorV3Interface public immutable priceFeed;
+    AggregatorV3Interface public immutable PRICE_FEED;
 
     /// @notice Time period users must wait between withdrawals
-    uint256 public immutable withdrawCooldownPeriod;
+    uint256 public immutable WITHDRAW_COOLDOWN_PERIOD;
 
     /// @notice User inflation parameters for dynamic pricing
-    uint256 public immutable inflationWindowPeriod;
-    uint16 public immutable inflationPercent;
+    uint256 public immutable INFLATION_WINDOW_PERIOD;
+    uint16 public immutable INFLATION_PERCENT;
 
     /// @notice Mapping from user address to their access information
     mapping(address => UserAccess) public userAccess;
@@ -52,30 +52,30 @@ contract ThadaiCore is IThadaiCore, ReentrancyGuard {
     /**
      * @notice Initialize the contract with configuration parameters
      * @dev Constructor sets initial values for access pricing, minimum payment, withdrawal cooldown, and inflation parameters
-     * @param _baseAccessPriceUSD Price for 1 second of access in USD (8-decimal scale)
-     * @param _minimumPaymentUSD Minimum payment required in USD (8-decimal scale)
+     * @param _baseAccessPriceUsd Price for 1 second of access in USD (8-decimal scale)
+     * @param _minimumPaymentUsd Minimum payment required in USD (8-decimal scale)
      * @param _priceFeed Address of the Chainlink ETH/USD price feed
      * @param _withdrawCooldownInDays Days users must wait between withdrawals
      * @param _inflationWindowInHours Hours within which inflation applies
      * @param _inflationPercent Percent increase in price during inflation window
      */
     constructor(
-        uint256 _baseAccessPriceUSD,
-        uint256 _minimumPaymentUSD,
+        uint256 _baseAccessPriceUsd,
+        uint256 _minimumPaymentUsd,
         address _priceFeed,
         uint16 _withdrawCooldownInDays,
         uint16 _inflationWindowInHours,
         uint16 _inflationPercent
     ) {
-        if (_baseAccessPriceUSD == 0) revert InvalidBasePrice();
-        if (_minimumPaymentUSD == 0) revert InvalidMinimumPayment();
+        if (_baseAccessPriceUsd == 0) revert InvalidBasePrice();
+        if (_minimumPaymentUsd == 0) revert InvalidMinimumPayment();
         if (_priceFeed == address(0)) revert InvalidPriceFeedAddress();
-        baseAccessPriceUSD = _baseAccessPriceUSD;
-        minimumPaymentUSD = _minimumPaymentUSD;
-        priceFeed = AggregatorV3Interface(_priceFeed);
-        withdrawCooldownPeriod = _withdrawCooldownInDays * 1 days;
-        inflationWindowPeriod = _inflationWindowInHours * 1 hours;
-        inflationPercent = _inflationPercent;
+        BASE_ACCESS_PRICE_USD = _baseAccessPriceUsd;
+        MINIMUM_PAYMENT_USD = _minimumPaymentUsd;
+        PRICE_FEED = AggregatorV3Interface(_priceFeed);
+        WITHDRAW_COOLDOWN_PERIOD = _withdrawCooldownInDays * 1 days;
+        INFLATION_WINDOW_PERIOD = _inflationWindowInHours * 1 hours;
+        INFLATION_PERCENT = _inflationPercent;
     }
 
     /**
@@ -103,6 +103,8 @@ contract ThadaiCore is IThadaiCore, ReentrancyGuard {
         access.totalPaid += msg.value;
         access.lastPurchaseTime = currentTime;
         // Unlikely that a user would purchase more than ~584,000 years of access, so uint64 is sufficient for total seconds purchased
+        // casting to 'uint64' is safe because unlockedAccessSeconds is bounded by practical ETH supply and time limits
+        // forge-lint: disable-next-line(unsafe-typecast)
         access.totalAccessSecondsPurchased += uint64(unlockedAccessSeconds);
         emit AccessPurchased(msg.sender, msg.value, newAccessUntil);
     }
@@ -209,8 +211,8 @@ contract ThadaiCore is IThadaiCore, ReentrancyGuard {
      * @dev Returns the base access price, minimum payment, withdrawal cooldown, inflation window, and inflation percent
      * @return _baseAccessPriceWei Current price for 1 second of access in wei (derived from oracle)
      * @return _minimumPaymentWei Current minimum payment in wei (derived from oracle)
-     * @return _baseAccessPriceUSD Price for 1 second of access in USD (8-decimal scale)
-     * @return _minimumPaymentUSD Minimum payment in USD (8-decimal scale)
+     * @return _baseAccessPriceUsd Price for 1 second of access in USD (8-decimal scale)
+     * @return _minimumPaymentUsd Minimum payment in USD (8-decimal scale)
      * @return _withdrawCooldownInDays Days users must wait between withdrawals
      * @return _inflationWindowInHours Hours within which inflation applies
      * @return _inflationPercent Percent increase in price during inflation window
@@ -221,8 +223,8 @@ contract ThadaiCore is IThadaiCore, ReentrancyGuard {
         returns (
             uint256 _baseAccessPriceWei,
             uint256 _minimumPaymentWei,
-            uint256 _baseAccessPriceUSD,
-            uint256 _minimumPaymentUSD,
+            uint256 _baseAccessPriceUsd,
+            uint256 _minimumPaymentUsd,
             uint256 _withdrawCooldownInDays,
             uint256 _inflationWindowInHours,
             uint256 _inflationPercent
@@ -231,11 +233,11 @@ contract ThadaiCore is IThadaiCore, ReentrancyGuard {
         return (
             _getBaseAccessPriceWei(),
             _getMinimumPaymentWei(),
-            baseAccessPriceUSD,
-            minimumPaymentUSD,
-            withdrawCooldownPeriod / 1 days,
-            inflationWindowPeriod / 1 hours,
-            inflationPercent
+            BASE_ACCESS_PRICE_USD,
+            MINIMUM_PAYMENT_USD,
+            WITHDRAW_COOLDOWN_PERIOD / 1 days,
+            INFLATION_WINDOW_PERIOD / 1 hours,
+            INFLATION_PERCENT
         );
     }
 
@@ -257,7 +259,7 @@ contract ThadaiCore is IThadaiCore, ReentrancyGuard {
         }
         // Check if enough time has passed since last withdrawal
         uint256 timeSinceLastWithdrawal = block.timestamp - userAccessData.lastRedemptionTime;
-        return timeSinceLastWithdrawal >= withdrawCooldownPeriod;
+        return timeSinceLastWithdrawal >= WITHDRAW_COOLDOWN_PERIOD;
     }
 
     /**
@@ -278,10 +280,12 @@ contract ThadaiCore is IThadaiCore, ReentrancyGuard {
 
         uint256 timeSinceLastWithdrawal = block.timestamp - _userAccessData.lastRedemptionTime;
 
-        if (timeSinceLastWithdrawal >= withdrawCooldownPeriod) {
+        if (timeSinceLastWithdrawal >= WITHDRAW_COOLDOWN_PERIOD) {
             return 0;
         } else {
-            return uint64(withdrawCooldownPeriod - timeSinceLastWithdrawal);
+            // casting to 'uint64' is safe because the result is < WITHDRAW_COOLDOWN_PERIOD, which is a small number of days in seconds
+            // forge-lint: disable-next-line(unsafe-typecast)
+            return uint64(WITHDRAW_COOLDOWN_PERIOD - timeSinceLastWithdrawal);
         }
     }
 
@@ -291,8 +295,8 @@ contract ThadaiCore is IThadaiCore, ReentrancyGuard {
      * @return percent Inflation percent to apply
      */
     function _getApplicableInflationPercent(uint256 lastPurchaseTime) internal view returns (uint256 percent) {
-        if (lastPurchaseTime != 0 && block.timestamp - lastPurchaseTime < inflationWindowPeriod) {
-            return inflationPercent;
+        if (lastPurchaseTime != 0 && block.timestamp - lastPurchaseTime < INFLATION_WINDOW_PERIOD) {
+            return INFLATION_PERCENT;
         }
         return 0;
     }
@@ -319,9 +323,11 @@ contract ThadaiCore is IThadaiCore, ReentrancyGuard {
      * @dev Validates that the price is positive
      * @return price ETH price in USD with 8 decimals
      */
-    function _getLatestEthPriceUSD() internal view returns (uint256 price) {
-        (, int256 answer,,,) = priceFeed.latestRoundData();
+    function _getLatestEthPriceUsd() internal view returns (uint256 price) {
+        (, int256 answer,,,) = PRICE_FEED.latestRoundData();
         if (answer <= 0) revert InvalidOraclePrice();
+        // casting to 'uint256' is safe because we checked answer > 0
+        // forge-lint: disable-next-line(unsafe-typecast)
         return uint256(answer);
     }
 
@@ -330,7 +336,7 @@ contract ThadaiCore is IThadaiCore, ReentrancyGuard {
      * @return weiPrice Price per second of access in wei
      */
     function _getBaseAccessPriceWei() internal view returns (uint256 weiPrice) {
-        weiPrice = (baseAccessPriceUSD * 1e18) / _getLatestEthPriceUSD();
+        weiPrice = (BASE_ACCESS_PRICE_USD * 1e18) / _getLatestEthPriceUsd();
     }
 
     /**
@@ -338,7 +344,7 @@ contract ThadaiCore is IThadaiCore, ReentrancyGuard {
      * @return weiMin Minimum payment in wei
      */
     function _getMinimumPaymentWei() internal view returns (uint256 weiMin) {
-        weiMin = (minimumPaymentUSD * 1e18) / _getLatestEthPriceUSD();
+        weiMin = (MINIMUM_PAYMENT_USD * 1e18) / _getLatestEthPriceUsd();
     }
 
     /**

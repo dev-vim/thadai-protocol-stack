@@ -4,7 +4,6 @@ pragma solidity ^0.8.19;
 import {Script, console} from "forge-std/Script.sol";
 import {ThadaiCore} from "../src/ThadaiCore.sol";
 import {MockV3Aggregator} from "../test/MockV3Aggregator.sol";
-import {DeployThadaiCore} from "./DeployThadaiCore.s.sol";
 
 /// @notice Deploys MockV3Aggregator + ThadaiCore to a local Anvil chain.
 ///         Usage:
